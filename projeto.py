@@ -18,7 +18,8 @@ def lista_de_jogos():
                         print(f'{DADOS_jogo['nome']} já está cadastrado.')
                         print('==' * 30)
                         break
-                DADOS_jogo['Quantidade_player'] = input('Digite a quantidade em número de jogadores: ').strip()
+                DADOS_jogo['Quantidade_player'] = int(input('Digite a quantidade em número de jogadores: '))
+                DADOS_jogo['Quantidade_player']=abs(DADOS_jogo['Quantidade_player'])
                 DADOS_jogo['descrição'] = input('Digite a descrição do jogo: ').strip()
 
                 with open('auxiliar.txt', 'a', encoding='utf-8') as arquivo:
@@ -113,7 +114,8 @@ def buscar_jogos():
 def buscar_quantidade():
     print('==' * 30)
     resultado = []
-    qntd = input('Digite a quantidade (em número) de jogadores máxima do jogo: ').strip()
+    qntd = int(input('Digite a quantidade (em número) de jogadores máxima do jogo: '))
+    qntd=abs(qntd)
     print('==' * 30)
     with open('auxiliar.txt', 'r', encoding="utf-8") as arquivo:
         linhas = arquivo.read().splitlines()
@@ -333,7 +335,7 @@ while n != 9:
             lista_de_jogos()
 
         elif n == 2:#abre a opção de remover jogo
-            confirmar = input('Deseja realmente remover um jogo?\n1 - Sim\n2 - Não\nEscolha: ')#confirmação
+            confirmar = input(('==' * 30) + '\nDeseja remover um jogo?\n1 - Sim\n2 - Não\nEscolha: ')#confirmação
             if confirmar == '1':
                 remover()
             elif confirmar == '2':
@@ -343,8 +345,8 @@ while n != 9:
             else:
                 print('[Opção inválida.]')
 
-        elif n == 3:#are a opção de visualizar lista de jogos
-            confirmar = input('Deseja visualizar a lista de jogos?\n1 - Sim\n2 - Não\nEscolha: ')#confirmação
+        elif n == 3:#abre a opção de visualizar lista de jogos
+            confirmar = input(('==' * 30) + '\nDeseja visualizar a lista de jogos?\n1 - Sim\n2 - Não\nEscolha: ')#confirmação
             if confirmar == '1':
                 print(carregar_jogos())
             elif confirmar == '2':
@@ -366,7 +368,7 @@ while n != 9:
                 print('[Opção inválida.]')
 
         elif n == 5:#abre a opção de buscar jogo por número de jogadores
-            confirmar = input(('==' * 30) + 'Deseja buscar jogos por quantidade de jogadores?\n1 - Sim\n2 - Não\nEscolha: ')#confirmação
+            confirmar = input(('==' * 30) + '\nDeseja buscar jogos por quantidade de jogadores?\n1 - Sim\n2 - Não\nEscolha: ')#confirmação
             if confirmar == '1':
                 print(buscar_quantidade())
             elif confirmar == '2':
